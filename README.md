@@ -1,13 +1,10 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/readme/title-dark.png">
-    <img src="docs/media/readme/title-light.png" alt="Horizon" width="320">
-  </picture>
+  <b>FerrumCraft</b>
 </p>
 
 <p align="center">
   <b>Minecraft 26.4.1, rewritten from scratch in Rust.</b><br>
-  Play on existing worlds and servers.
+  Форк Horizon, адаптируемый под наши цели (включая сборку под Windows 8). 
 </p>
 
 <p align="center">
