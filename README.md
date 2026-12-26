@@ -4,7 +4,11 @@
 
 <p align="center">
   <b>Minecraft 26.4.1, rewritten from scratch in Rust.</b><br>
-  Форк Horizon, адаптируемый под наши цели (включая сборку под Windows 8). 
+  Форк Horizon, адаптируемый под наши цели (включая сборку под Windows 8/8.1). 
+</p>
+
+<p align="center">
+  <sub>Win8/8.1 build: по умолчанию пробует OpenGL первым (DX12 на Windows 8 нет). Сборка exe — через GitHub Actions workflow <code>Build FerrumCraft Windows exe (Win8-friendly)</code>.</sub>
 </p>
 
 <p align="center">

@@ -23,7 +23,12 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      - name: Build horizon-game (release)
+      - name: Build horizon-game (release, Win8-targeted flags)
+        env:
+          # Target Windows 8.1 API level where possible.
+          WINVER: "0x0603"
+          _WIN32_WINNT: "0x0603"
+          NTDDI_VERSION: "0x06030000"
         run: cargo build --release -p horizon-game
 
       - name: Collect exe
