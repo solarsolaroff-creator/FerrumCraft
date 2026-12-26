@@ -1,0 +1,40 @@
+name: Build Windows exe (Win8-friendly)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "win8-port" ]
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.95.0"
+          targets: x86_64-pc-windows-msvc
+
+      - name: Install JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Build horizon-game (release)
+        run: cargo build --release -p horizon-game
+
+      - name: Collect exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Get-ChildItem target/release/*.exe | Copy-Item -Destination dist/
+          Compress-Archive -Path dist/* -DestinationPath horizon-win8-build.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: horizon-win8-exe
+          path: horizon-win8-build.zip
