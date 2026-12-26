@@ -1,4 +1,4 @@
-name: Build Windows exe (Win8-friendly)
+name: Build FerrumCraft Windows exe (Win8-friendly)
 
 on:
   workflow_dispatch:
@@ -31,10 +31,10 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Get-ChildItem target/release/*.exe | Copy-Item -Destination dist/
-          Compress-Archive -Path dist/* -DestinationPath horizon-win8-build.zip
+          Compress-Archive -Path dist/* -DestinationPath ferrumcraft-win8-build.zip
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: horizon-win8-exe
+          name: ferrumcraft-win8-exe
           path: horizon-win8-build.zip

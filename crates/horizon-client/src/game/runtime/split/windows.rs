@@ -582,7 +582,7 @@ impl<'a> Split<'a> {
                             }
                         }
                     }
-                    .with_title("Horizon")
+                    .with_title("FerrumCraft")
                 }
             };
             let made = event_loop
@@ -756,7 +756,7 @@ mod title_tests {
 
     #[test]
     fn splitscreen_adds_its_names_to_the_game_windows_name() {
-        assert_eq!(surface_title("Horizon", "", ""), "Horizon");
+        assert_eq!(surface_title("FerrumCraft", "", ""), "FerrumCraft");
         assert_eq!(
             surface_title("My Pack", " - Window 2", "Alex, Steve"),
             "My Pack - Window 2 · Alex, Steve"

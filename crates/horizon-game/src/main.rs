@@ -1,4 +1,4 @@
-//! Horizon: native Rust client for Minecraft Java Edition 26.3 gameplay.
+//! FerrumCraft: native Rust client for Minecraft Java Edition 26.4.1 gameplay (Horizon-based fork).
 #![forbid(unsafe_code)]
 
 /// Identifies this executable as the game for launcher imports. `main` reads it so the
