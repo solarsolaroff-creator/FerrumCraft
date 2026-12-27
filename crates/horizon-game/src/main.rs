@@ -1,5 +1,8 @@
 //! FerrumCraft: native Rust client for Minecraft Java Edition 26.4.1 gameplay (Horizon-based fork).
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
+
+#[allow(unsafe_code)]
+mod win8_compat;
 
 /// Identifies this executable as the game for launcher imports. `main` reads it so the
 /// linker keeps it; it carries neither an API version nor a per-build id.
