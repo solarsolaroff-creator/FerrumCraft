@@ -42,4 +42,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ferrumcraft-win8-exe
-          path: horizon-win8-build.zip
+          path: ferrumcraft-win8-build.zip
