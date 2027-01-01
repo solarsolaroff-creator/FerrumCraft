@@ -9,7 +9,7 @@ jobs:
   build-windows:
     runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -18,7 +18,7 @@ jobs:
           targets: x86_64-pc-windows-msvc
 
       - name: Install JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "25"
@@ -39,7 +39,7 @@ jobs:
           Compress-Archive -Path dist/* -DestinationPath ferrumcraft-win8-build.zip
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ferrumcraft-win8-exe
           path: ferrumcraft-win8-build.zip
